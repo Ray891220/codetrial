@@ -984,12 +984,14 @@ pub(crate) fn oauth_not_configured_response() -> Response {
     )
 }
 
+const RETRY_AFTER_SECONDS: &str = "60";
+
 pub(crate) fn rate_limited_response(message: &str) -> Response {
     (
         StatusCode::TOO_MANY_REQUESTS,
         [
             (header::CONTENT_TYPE, "application/json"),
-            (header::RETRY_AFTER, "60"),
+            (header::RETRY_AFTER, RETRY_AFTER_SECONDS),
         ],
         json!({ "error": message }).to_string(),
     )
